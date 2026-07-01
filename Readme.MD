@@ -6,7 +6,7 @@ A FastAPI chatbot with a single `POST /ask` endpoint. It answers questions about
 ## Setup
 **1. Clone the repo**
 ```bash
-git clone https://github.com/your-username/ai-engineer-assessment-muhammad-hussain.git
+git clone https://github.com/Muhammad-Hussain-ML/ai-engineer-assessment-muhammad-hussain.git
 cd ai-engineer-assessment-muhammad-hussain
 ```
 **2. Install dependencies**
