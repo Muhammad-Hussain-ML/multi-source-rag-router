@@ -1,13 +1,32 @@
-# ai-engineer-assessment-muhammad-hussain
-A FastAPI chatbot with a single `POST /ask` endpoint. It answers questions about Qatar and superheroes by automatically detecting the intent of each question and pulling from the right source — a Qatar knowledge base (RAG pipeline with Qdrant) or the Superhero API — or both. Every response includes a source citation. Conversation history is kept in memory per session for the duration of the server session.
+# Multi-Source RAG Router
+
+A FastAPI chatbot that decides **where** to look before it answers. An LLM intent classifier routes each question to a **RAG knowledge base** (Qatar facts in Qdrant), a **live external API** (Superhero API), **both at once**, or neither, and every answer cites the source it actually used.
+
+**Stack:** FastAPI · Groq (Llama 3.1) · Qdrant (in-memory) · sentence-transformers · httpx · pytest
+
+> Originally built as a take-home AI engineering task (single `POST /ask` endpoint, real hosted LLM, source citations, tests).
+
+```mermaid
+flowchart LR
+    Q[Question + history] --> I[LLM intent classifier<br/>intent · reformed query · hero name]
+    I -->|DATASET| R[(Qdrant RAG<br/>MiniLM embeddings)]
+    I -->|SUPERHERO| H[Superhero API]
+    I -->|BOTH| P[Run both concurrently]
+    P --> R
+    P --> H
+    I -->|UNKNOWN| X[Polite refusal]
+    R --> G[Answer LLM<br/>per-intent prompt]
+    H --> G
+    G --> A[Answer + source + intent]
+```
 
 ---
 
 ## Setup
 **1. Clone the repo**
 ```bash
-git clone https://github.com/Muhammad-Hussain-ML/ai-engineer-assessment-muhammad-hussain.git
-cd ai-engineer-assessment-muhammad-hussain
+git clone https://github.com/Muhammad-Hussain-ML/multi-source-rag-router.git
+cd multi-source-rag-router
 ```
 **2. Install dependencies**
 ```bash
